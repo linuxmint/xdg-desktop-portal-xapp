@@ -16,14 +16,16 @@ configure_file(
   install_dir: dbus_service_dir,
 )
 
-filename = 'xdg-desktop-portal-xapp'
-# systemd unit
-configure_file(
-  input: filename + '.service.in',
-  output: filename + '.service',
-  configuration: libexecdir_conf,
-  install_dir: systemduserunitdir,
-)
+if systemduserunitdir != ''
+  filename = 'xdg-desktop-portal-xapp'
+  # systemd unit
+  configure_file(
+    input: filename + '.service.in',
+    output: filename + '.service',
+    configuration: libexecdir_conf,
+    install_dir: systemduserunitdir,
+  )
+endif
 
 # Desktop file
 configure_file(

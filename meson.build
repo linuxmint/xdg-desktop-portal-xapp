@@ -7,13 +7,14 @@ libexecdir = get_option('libexecdir')
 
 i18n = import('i18n')
 
-systemduserunitdir = get_option('systemduserunitdir')
-if systemduserunitdir == ''
-  systemd = dependency('systemd', version: '>= 242')
+systemd = dependency('systemd', version: '>= 242', required: get_option('systemd'))
+if systemd.found()
   systemduserunitdir = systemd.get_variable(
     pkgconfig: 'systemduserunitdir',
     pkgconfig_define: ['prefix', get_option('prefix')]
   )
+else
+  systemduserunitdir = get_option('systemduserunitdir')
 endif
 
 dbus_service_dir = get_option('dbus_service_dir')
